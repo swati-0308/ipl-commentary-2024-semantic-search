@@ -299,9 +299,12 @@ if query.strip():
     result_df = apply_filters(result_df, filter_event, over_range, match_filter)
 
     # Normalise scores to 0–100 for display
-    s = result_df["_score"].values.astype(float)
-    s_min, s_max = s.min(), s.max()
-    result_df["_score_pct"] = ((s - s_min) / (s_max - s_min) * 100) if s_max > s_min else np.full(len(s), 100.0)
+    if len(result_df) > 0:
+        s = result_df["_score"].values.astype(float)
+        s_min, s_max = s.min(), s.max()
+        result_df["_score_pct"] = ((s - s_min) / (s_max - s_min) * 100) if s_max > s_min else np.full(len(s), 100.0)
+    else:
+        result_df["_score_pct"] = []
 
     # Player filter
     if player_filter.strip():
